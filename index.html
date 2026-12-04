@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Group Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Study Group Finder</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#groups">Find Groups</a>
+        <a href="#create">Create Group</a>
+        <a href="#joined">My Groups</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>Find Your Perfect Study Partner!</h2>
+    <p>Connect with students and learn together.</p>
+    <input type="text" id="studentName"
+        placeholder="Enter your name">
+    <button onclick="registerStudent()">Register</button>
+    <p id="welcome"></p>
+</section>
+
+<section class="container" id="groups">
+    <h2>Find Study Groups</h2>
+
+    <input type="text" id="search"
+        placeholder="Search by subject..."
+        oninput="displayGroups()">
+
+    <select id="subjectFilter" onchange="displayGroups()">
+        <option value="">All Subjects</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="Artificial Intelligence">Artificial Intelligence</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Web Development">Web Development</option>
+    </select>
+
+    <div id="groupList" class="groups"></div>
+</section>
+
+<section class="container" id="create">
+    <h2>Create a Study Group</h2>
+
+    <form id="groupForm">
+        <input type="text" id="groupName"
+            placeholder="Group Name" required>
+
+        <input type="text" id="groupSubject"
+            placeholder="Subject" required>
+
+        <textarea id="description"
+            placeholder="Group Description" required></textarea>
+
+        <button type="submit">Create Group</button>
+    </form>
+</section>
+
+<section class="container" id="joined">
+    <h2>My Joined Groups</h2>
+    <div id="joinedGroups"></div>
+</section>
+
+<footer>
+    <p>© 2026 Study Group Finder | Learn Together, Grow Together</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
